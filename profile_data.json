@@ -1,0 +1,35 @@
+{
+  "profiles": {
+    "pedro": {
+      "theme": "professional",
+      "spacing": "standard",
+      "absorberStrength": 0.8,
+      "particleDensity": 220,
+      "color": "rgb(100, 149, 237)"
+    },
+    "laura": {
+      "theme": "gentle-feminine",
+      "spacing": "wide",
+      "absorberStrength": 0.6,
+      "particleDensity": 160,
+      "color": "rgb(255, 182, 193)"
+    },
+    "leticia": {
+      "theme": "modern-precise",
+      "spacing": "compact",
+      "absorberStrength": 0.95,
+      "particleDensity": 350,
+      "color": "rgb(251, 146, 60)"
+    }
+  },
+  "emotions": {
+    "joy": { "speedMult": 1.4, "radiusMult": 1.2, "colorShift": "bright" },
+    "fear": { "speedMult": 0.5, "radiusMult": 0.8, "jitter": 8 },
+    "surprise": { "speedMult": 2.2, "radiusMult": 1.5, "jitter": 3 },
+    "rejection": { "speedMult": 0.3, "radiusMult": 2.5, "jitter": 1 }
+  },
+  "branding": {
+    "name": "SingulAI",
+    "core": "Regine Dashboard"
+  }
+}

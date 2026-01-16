@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SingulAI | Dashboard Regine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#030303] text-white overflow-hidden font-['Inter']">
+
+    <!-- Global Background Aura -->
+    <canvas id="aurea-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Sidebar Navigation -->
+    <aside class="fixed left-0 top-0 h-full w-20 bg-black/20 border-r border-white/5 backdrop-blur-2xl z-50 flex flex-col items-center py-10 gap-10">
+        <div class="brand-logo">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-white/10 to-transparent flex items-center justify-center border border-white/10 shadow-inner">
+                <span class="text-lg font-light tracking-tighter font-['Montserrat']">S</span>
+            </div>
+        </div>
+        
+        <nav class="flex flex-col gap-8">
+            <button class="nav-item active" title="Dashboard"><i data-lucide="layout-grid"></i></button>
+            <button class="nav-item" title="Conhecimento"><i data-lucide="database"></i></button>
+            <button class="nav-item" title="Carga Cognitiva"><i data-lucide="zap"></i></button>
+            <button class="nav-item" title="Rede Neural"><i data-lucide="share-2"></i></button>
+        </nav>
+
+        <div class="mt-auto flex flex-col gap-8 items-center pb-4">
+            <button id="btn-relax" class="nav-item text-white/30 hover:text-cyan-300" title="Modo Limpeza (Relaxamento)">
+                <i data-lucide="sparkles"></i>
+            </button>
+            <button class="nav-item"><i data-lucide="user-circle"></i></button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="app-container" class="ml-20 h-screen relative flex flex-col transition-all duration-1000">
+        
+        <!-- Premium Header -->
+        <header class="p-8 flex justify-between items-center z-40 relative">
+            <div class="flex flex-col">
+                <div class="flex items-center gap-3">
+                    <h1 class="text-2xl font-['Montserrat'] font-light tracking-[0.2em] text-white/90">REGINE</h1>
+                    <span class="px-2 py-0.5 rounded text-[9px] bg-white/5 border border-white/10 text-white/40 tracking-widest uppercase">Ecosystem v2.1</span>
+                </div>
+                <p class="text-[10px] text-white/30 tracking-[0.3em] uppercase mt-1">SingulAI Digital Curator Architecture</p>
+            </div>
+
+            <!-- Profile Selection -->
+            <div class="flex items-center gap-2 bg-black/40 rounded-full p-1.5 border border-white/5 backdrop-blur-xl">
+                <button onclick="setProfile('pedro')" class="profile-btn px-5 py-2 rounded-full text-[11px] tracking-wider transition-all" id="btn-pedro">Pedro</button>
+                <button onclick="setProfile('laura')" class="profile-btn px-5 py-2 rounded-full text-[11px] tracking-wider transition-all" id="btn-laura">Laura</button>
+                <button onclick="setProfile('leticia')" class="profile-btn px-5 py-2 rounded-full text-[11px] tracking-wider transition-all" id="btn-leticia">Letícia</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Visualization Layer -->
+        <div class="flex-1 relative flex items-center justify-center overflow-hidden">
+            
+            <!-- Document Vacuum Display -->
+            <div id="aurea-document-frame" class="z-30 pointer-events-none absolute transition-all duration-700 opacity-0 scale-95 translate-y-4">
+                <div id="document-content" class="document-glass p-10 rounded-[2.5rem] w-[550px] border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-auto relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 mb-1">Entidade de Dados SingulAI</span>
+                            <h3 id="doc-title" class="text-xl font-['Montserrat'] font-normal text-white/90">Fragmento de Memória</h3>
+                        </div>
+                        <button onclick="closeDocument()" class="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white/40 hover:text-white transition-all">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="doc-body" class="text-sm text-white/50 leading-relaxed font-light space-y-4">
+                        <p id="doc-description"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Widgets -->
+            <div class="absolute left-10 top-1/2 -translate-y-1/2 flex flex-col gap-6 z-20">
+                <!-- Dualidade de Validação -->
+                <div class="widget w-80 pointer-events-auto">
+                    <div class="widget-header">
+                        <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+                        <span>Dualidade de Validação</span>
+                    </div>
+                    <div class="mt-6 space-y-4">
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[8px] uppercase tracking-widest text-white/40">
+                                <span>Predição Avatar</span>
+                                <span id="val-avatar-val" class="text-current-profile">0%</span>
+                            </div>
+                            <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div id="val-avatar-bar" class="h-full bg-current-profile w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[8px] uppercase tracking-widest text-white/40">
+                                <span>Aprendizado Natural</span>
+                                <span id="val-natural-val">0%</span>
+                            </div>
+                            <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div id="val-natural-bar" class="h-full bg-white/20 w-0 transition-all duration-700"></div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-[9px] text-white/20 uppercase tracking-widest">Assertividade</span>
+                            <span id="val-delta" class="text-xs font-mono text-emerald-400">98.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guia de Humor -->
+                <div class="widget w-80 pointer-events-auto">
+                    <div class="widget-header">
+                        <i data-lucide="smile" class="w-3.5 h-3.5"></i>
+                        <span>Humor & Polaridade</span>
+                    </div>
+                    <div class="mt-6 space-y-4">
+                        <div class="flex justify-between items-center text-[10px] tracking-widest text-white/40 uppercase">
+                            <span>Estado</span>
+                            <span id="mood-label" class="text-current-profile font-bold">ESTÁVEL</span>
+                        </div>
+                        <div class="relative h-6 flex items-center">
+                            <div class="absolute inset-0 bg-white/5 rounded-full"></div>
+                            <div id="humor-pole-indicator" class="absolute w-4 h-4 rounded-full bg-current-profile shadow-[0_0_15px_rgba(var(--accent-rgb),0.5)] transition-all duration-1000 left-1/2 -ml-2"></div>
+                            <div class="absolute inset-y-0 left-2 text-[8px] text-white/20 flex items-center">NEG</div>
+                            <div class="absolute inset-y-0 right-2 text-[8px] text-white/20 flex items-center">POS</div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="simulateEmotion('joy')" class="emotion-btn" title="Alegria"><i data-lucide="sun"></i></button>
+                            <button onclick="simulateEmotion('fear')" class="emotion-btn" title="Medo"><i data-lucide="cloud-lightning"></i></button>
+                            <button onclick="simulateEmotion('surprise')" class="emotion-btn" title="Surpresa"><i data-lucide="zap"></i></button>
+                            <button onclick="simulateEmotion('rejection')" class="emotion-btn" title="Rejeição"><i data-lucide="shield-off"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Widgets -->
+            <div class="absolute right-10 top-1/2 -translate-y-1/2 flex flex-col gap-6 z-20">
+                <!-- Micro-Mapeamento -->
+                <div class="widget w-80 pointer-events-auto">
+                    <div class="widget-header">
+                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                        <span>Micro-Mapeamento</span>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex items-end justify-between h-24 gap-1 px-1">
+                            <div class="absorber-bar" style="height: 40%"></div>
+                            <div class="absorber-bar" style="height: 60%"></div>
+                            <div class="absorber-bar" style="height: 90%"></div>
+                            <div class="absorber-bar" style="height: 30%"></div>
+                            <div class="absorber-bar" style="height: 75%"></div>
+                            <div class="absorber-bar" style="height: 55%"></div>
+                            <div class="absorber-bar" style="height: 85%"></div>
+                        </div>
+                        <p class="text-[9px] text-white/20 mt-4 text-center uppercase tracking-[0.2em]">Absorção de Dados Orgânicos</p>
+                    </div>
+                </div>
+
+                <!-- Cargas Consolidadas -->
+                <div class="widget w-80 pointer-events-auto">
+                    <div class="widget-header">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>Cargas Consolidadas</span>
+                    </div>
+                    <div class="mt-4 space-y-2 max-h-[40vh] overflow-y-auto custom-scrollbar pr-2">
+                        <div onclick="openDocument('Memória Sincrônica', 'Análise granular de interação dialógica. Os fragmentos naturais capturaram 12.4GB de nuances tonais.')" class="doc-card">
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/30"><i data-lucide="activity" class="w-4 h-4"></i></div>
+                            <div>
+                                <h4 class="text-[10px] font-medium uppercase tracking-wider">MS_DELTA_01</h4>
+                                <p class="text-[8px] text-white/30">Processado via SingulAI HLM</p>
+                            </div>
+                        </div>
+                        <div onclick="openDocument('Vetor de Atitude', 'Simulação de comportamento preditivo validado em dualidade. Assertividade em escala mínima gradual.')" class="doc-card">
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/30"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+                            <div>
+                                <h4 class="text-[10px] font-medium uppercase tracking-wider">ATITUDE_VEC</h4>
+                                <p class="text-[8px] text-white/30">72h de mapeamento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Interaction Footer -->
+        <footer class="p-10 flex justify-center items-center z-40 relative">
+            <div class="interaction-bar flex items-center gap-6 bg-black/40 border border-white/10 px-8 py-4 rounded-full backdrop-blur-3xl w-full max-w-3xl shadow-2xl">
+                <button id="btn-mic" class="group relative flex items-center justify-center transition-all">
+                    <div class="absolute inset-0 bg-current-profile opacity-0 group-hover:opacity-20 blur-xl transition-all rounded-full"></div>
+                    <i data-lucide="mic" class="w-6 h-6 text-white/40 group-hover:text-current-profile"></i>
+                </button>
+                <div class="h-6 w-[1px] bg-white/10"></div>
+                <input type="text" placeholder="Instruir SingulAI Regine..." class="bg-transparent border-none outline-none text-sm flex-1 text-white/80 placeholder:text-white/20 font-light tracking-wide">
+                <button class="text-white/20 hover:text-white transition-all transform hover:scale-110 active:scale-95">
+                    <i data-lucide="send-horizontal" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <script type="module" src="app_logic.js"></script>
+</body>
+</html>
